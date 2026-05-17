@@ -4,6 +4,9 @@ const { MongoClient } = require('mongodb');
 const uri = 'mongodb://localhost:27017';
 const client = new MongoClient(uri);
 
+// Sucursales disponibles en el banco
+const SUCURSALES = ['CDMX', 'GDL', 'MTY', 'PUE', 'TIJ'];
+
 function fechaHace(dias) {
   const f = new Date();
   f.setDate(f.getDate() - dias);
@@ -13,20 +16,20 @@ function fechaHace(dias) {
 async function crearBD() {
   try {
     await client.connect();
-    console.log(' Conectado a MongoDB');
+    console.log('Conectado a MongoDB');
 
     const db = client.db('banco_nexus');
 
     await db.collection('clientes').deleteMany({});
     await db.collection('cuentas').deleteMany({});
     await db.collection('transacciones').deleteMany({});
-    console.log('🧹 Colecciones limpiadas');
+    console.log('Colecciones limpiadas');
 
     const clientes = db.collection('clientes');
     const cuentas = db.collection('cuentas');
     const transacciones = db.collection('transacciones');
 
-
+    // 1. CLIENTES
     await clientes.insertMany([
       { curp: 'RUAA900101MDFXXX01', nombre: 'Ana Ruiz Álvarez',         email: 'ana.ruiz@mail.com',     telefono: '6121234501', ciudad: 'La Paz' },
       { curp: 'PELU850203HDFXXX02', nombre: 'Luis Pérez López',         email: 'luis.perez@mail.com',   telefono: '6121234502', ciudad: 'La Paz' },
@@ -43,7 +46,9 @@ async function crearBD() {
     ]);
     console.log('👥 12 clientes insertados');
 
-
+    // ============================================================
+    // 2. CUENTAS
+    // ============================================================
     await cuentas.insertMany([
       { cuenta: '1001', cliente: 'RUAA900101MDFXXX01', tipo: 'ahorro',   saldo: 15800.50, fechaApertura: fechaHace(400) },
       { cuenta: '1002', cliente: 'PELU850203HDFXXX02', tipo: 'corriente',saldo:  8420.00, fechaApertura: fechaHace(350) },
@@ -57,74 +62,62 @@ async function crearBD() {
       { cuenta: '1010', cliente: 'AGUM861107HDFXXX10', tipo: 'corriente',saldo: 35400.90, fechaApertura: fechaHace(120) },
       { cuenta: '1011', cliente: 'VARP940628MDFXXX11', tipo: 'ahorro',   saldo:  9870.00, fechaApertura: fechaHace(100) },
       { cuenta: '1012', cliente: 'SERR901230HDFXXX12', tipo: 'corriente',saldo: 14250.00, fechaApertura: fechaHace(80)  },
-      // Cuentas adicionales (clientes con más de una cuenta)
       { cuenta: '1013', cliente: 'RUAA900101MDFXXX01', tipo: 'corriente',saldo:  4000.00, fechaApertura: fechaHace(60)  },
       { cuenta: '1014', cliente: 'TOSM950310MDFXXX05', tipo: 'corriente',saldo:  1200.00, fechaApertura: fechaHace(40)  }
     ]);
     console.log('💳 14 cuentas insertadas');
 
-   
     await transacciones.insertMany([
-      // Cuenta 1001
-      { cuenta: '1001', tipo: 'deposito', monto: 5000, fecha: fechaHace(30), descripcion: 'Depósito en sucursal' },
-      { cuenta: '1001', tipo: 'retiro',   monto: 1200, fecha: fechaHace(25), descripcion: 'Retiro ATM' },
-      { cuenta: '1001', tipo: 'deposito', monto: 3000, fecha: fechaHace(15), descripcion: 'Transferencia recibida' },
-      { cuenta: '1001', tipo: 'retiro',   monto:  500, fecha: fechaHace(5),  descripcion: 'Pago servicios' },
+      { cuenta: '1001', tipo: 'deposito', monto: 5000, fecha: fechaHace(30), descripcion: 'Depósito en sucursal',  sucursal: 'CDMX' },
+      { cuenta: '1001', tipo: 'retiro',   monto: 1200, fecha: fechaHace(25), descripcion: 'Retiro ATM',            sucursal: 'GDL'  },
+      { cuenta: '1001', tipo: 'deposito', monto: 3000, fecha: fechaHace(15), descripcion: 'Transferencia recibida',sucursal: 'MTY'  },
+      { cuenta: '1001', tipo: 'retiro',   monto:  500, fecha: fechaHace(5),  descripcion: 'Pago servicios',        sucursal: 'CDMX' },
 
-      // Cuenta 1002
-      { cuenta: '1002', tipo: 'deposito', monto: 4000, fecha: fechaHace(28), descripcion: 'Nómina' },
-      { cuenta: '1002', tipo: 'retiro',   monto:  800, fecha: fechaHace(20), descripcion: 'Compra en línea' },
-      { cuenta: '1002', tipo: 'retiro',   monto: 1500, fecha: fechaHace(8),  descripcion: 'Pago tarjeta' },
+      { cuenta: '1002', tipo: 'deposito', monto: 4000, fecha: fechaHace(28), descripcion: 'Nómina',                sucursal: 'GDL'  },
+      { cuenta: '1002', tipo: 'retiro',   monto:  800, fecha: fechaHace(20), descripcion: 'Compra en línea',       sucursal: 'TIJ'  },
+      { cuenta: '1002', tipo: 'retiro',   monto: 1500, fecha: fechaHace(8),  descripcion: 'Pago tarjeta',          sucursal: 'PUE'  },
 
-      // Cuenta 1003
-      { cuenta: '1003', tipo: 'deposito', monto:10000, fecha: fechaHace(40), descripcion: 'Depósito inicial' },
-      { cuenta: '1003', tipo: 'deposito', monto: 5000, fecha: fechaHace(22), descripcion: 'Transferencia' },
-      { cuenta: '1003', tipo: 'retiro',   monto: 2000, fecha: fechaHace(10), descripcion: 'Retiro ATM' },
+      { cuenta: '1003', tipo: 'deposito', monto:10000, fecha: fechaHace(40), descripcion: 'Depósito inicial',      sucursal: 'CDMX' },
+      { cuenta: '1003', tipo: 'deposito', monto: 5000, fecha: fechaHace(22), descripcion: 'Transferencia',         sucursal: 'MTY'  },
+      { cuenta: '1003', tipo: 'retiro',   monto: 2000, fecha: fechaHace(10), descripcion: 'Retiro ATM',            sucursal: 'GDL'  },
 
-      // Cuenta 1004
-      { cuenta: '1004', tipo: 'deposito', monto: 2000, fecha: fechaHace(18), descripcion: 'Transferencia' },
-      { cuenta: '1004', tipo: 'retiro',   monto:  500, fecha: fechaHace(7),  descripcion: 'Pago renta' },
+      { cuenta: '1004', tipo: 'deposito', monto: 2000, fecha: fechaHace(18), descripcion: 'Transferencia',         sucursal: 'PUE'  },
+      { cuenta: '1004', tipo: 'retiro',   monto:  500, fecha: fechaHace(7),  descripcion: 'Pago renta',            sucursal: 'CDMX' },
 
-      // Cuenta 1005
-      { cuenta: '1005', tipo: 'deposito', monto:20000, fecha: fechaHace(35), descripcion: 'Venta auto' },
-      { cuenta: '1005', tipo: 'deposito', monto: 7000, fecha: fechaHace(20), descripcion: 'Nómina' },
-      { cuenta: '1005', tipo: 'retiro',   monto: 3000, fecha: fechaHace(12), descripcion: 'Vacaciones' },
+      { cuenta: '1005', tipo: 'deposito', monto:20000, fecha: fechaHace(35), descripcion: 'Venta auto',            sucursal: 'GDL'  },
+      { cuenta: '1005', tipo: 'deposito', monto: 7000, fecha: fechaHace(20), descripcion: 'Nómina',                sucursal: 'MTY'  },
+      { cuenta: '1005', tipo: 'retiro',   monto: 3000, fecha: fechaHace(12), descripcion: 'Vacaciones',            sucursal: 'TIJ'  },
 
-      // Cuenta 1006
-      { cuenta: '1006', tipo: 'deposito', monto: 6000, fecha: fechaHace(26), descripcion: 'Pago de cliente' },
-      { cuenta: '1006', tipo: 'retiro',   monto: 1000, fecha: fechaHace(14), descripcion: 'Retiro ATM' },
+      { cuenta: '1006', tipo: 'deposito', monto: 6000, fecha: fechaHace(26), descripcion: 'Pago de cliente',       sucursal: 'CDMX' },
+      { cuenta: '1006', tipo: 'retiro',   monto: 1000, fecha: fechaHace(14), descripcion: 'Retiro ATM',            sucursal: 'PUE'  },
 
-      // Cuenta 1007
-      { cuenta: '1007', tipo: 'deposito', monto: 3000, fecha: fechaHace(21), descripcion: 'Transferencia familiar' },
-      { cuenta: '1007', tipo: 'retiro',   monto:  450, fecha: fechaHace(9),  descripcion: 'Despensa' },
+      { cuenta: '1007', tipo: 'deposito', monto: 3000, fecha: fechaHace(21), descripcion: 'Transferencia familiar',sucursal: 'GDL'  },
+      { cuenta: '1007', tipo: 'retiro',   monto:  450, fecha: fechaHace(9),  descripcion: 'Despensa',              sucursal: 'MTY'  },
 
-      // Cuenta 1008
-      { cuenta: '1008', tipo: 'deposito', monto: 8000, fecha: fechaHace(31), descripcion: 'Nómina' },
-      { cuenta: '1008', tipo: 'retiro',   monto: 2500, fecha: fechaHace(17), descripcion: 'Pago colegiatura' },
+      { cuenta: '1008', tipo: 'deposito', monto: 8000, fecha: fechaHace(31), descripcion: 'Nómina',                sucursal: 'CDMX' },
+      { cuenta: '1008', tipo: 'retiro',   monto: 2500, fecha: fechaHace(17), descripcion: 'Pago colegiatura',      sucursal: 'TIJ'  },
 
-      // Cuenta 1009
-      { cuenta: '1009', tipo: 'deposito', monto: 1500, fecha: fechaHace(11), descripcion: 'Depósito en sucursal' },
+      { cuenta: '1009', tipo: 'deposito', monto: 1500, fecha: fechaHace(11), descripcion: 'Depósito en sucursal',  sucursal: 'PUE'  },
 
-      // Cuenta 1010
-      { cuenta: '1010', tipo: 'deposito', monto:15000, fecha: fechaHace(33), descripcion: 'Reembolso' },
-      { cuenta: '1010', tipo: 'retiro',   monto: 5000, fecha: fechaHace(16), descripcion: 'Compra equipo' },
+      { cuenta: '1010', tipo: 'deposito', monto:15000, fecha: fechaHace(33), descripcion: 'Reembolso',             sucursal: 'GDL'  },
+      { cuenta: '1010', tipo: 'retiro',   monto: 5000, fecha: fechaHace(16), descripcion: 'Compra equipo',         sucursal: 'CDMX' },
 
-      // Cuenta 1011
-      { cuenta: '1011', tipo: 'deposito', monto: 4500, fecha: fechaHace(13), descripcion: 'Nómina' },
+      { cuenta: '1011', tipo: 'deposito', monto: 4500, fecha: fechaHace(13), descripcion: 'Nómina',                sucursal: 'MTY'  },
 
-      // Cuenta 1012
-      { cuenta: '1012', tipo: 'deposito', monto: 7000, fecha: fechaHace(19), descripcion: 'Transferencia' },
-      { cuenta: '1012', tipo: 'retiro',   monto: 1200, fecha: fechaHace(6),  descripcion: 'Pago servicios' }
+      { cuenta: '1012', tipo: 'deposito', monto: 7000, fecha: fechaHace(19), descripcion: 'Transferencia',         sucursal: 'TIJ'  },
+      { cuenta: '1012', tipo: 'retiro',   monto: 1200, fecha: fechaHace(6),  descripcion: 'Pago servicios',        sucursal: 'PUE'  }
     ]);
-    console.log(' 27 transacciones insertadas');
+    console.log(' 27 transacciones insertadas (con campo sucursal)');
 
+    //Índices
     await clientes.createIndex({ curp: 1 }, { unique: true });
     await cuentas.createIndex({ cuenta: 1 }, { unique: true });
     await cuentas.createIndex({ cliente: 1 });
     await transacciones.createIndex({ cuenta: 1, fecha: -1 });
-    console.log('🔑 Índices creados');
+    await transacciones.createIndex({ sucursal: 1 });   // NUEVO: índice por sucursal
+    console.log('🔑 Índices creados (incluye índice por sucursal)');
 
-    console.log('\n Base de datos "banco_nexus" inicializada con éxito.');
+    console.log('\n Base de datos "banco_nexus" (Etapa 2) inicializada con éxito.');
   } catch (error) {
     console.error(' Error al crear la base de datos:', error);
   } finally {

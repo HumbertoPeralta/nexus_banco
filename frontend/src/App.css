@@ -1,4 +1,6 @@
-
+/* ============================================================
+   Banco Nexus - Estilos
+   ============================================================ */
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -209,6 +211,64 @@ hr {
 
 .positivo { color: #1e8449; font-weight: 600; }
 .negativo { color: #c0392b; font-weight: 600; }
+
+/* ----- Operaciones (Etapa 2) ----- */
+input[type="number"] {
+  flex: 1;
+  padding: 12px 14px;
+  border: 1px solid #d4dbe7;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+  transition: border 0.2s;
+}
+
+input[type="number"]:focus {
+  border-color: #0a6cff;
+  box-shadow: 0 0 0 3px rgba(10, 108, 255, 0.1);
+}
+
+.select-sucursal {
+  padding: 12px 14px;
+  border: 1px solid #d4dbe7;
+  border-radius: 8px;
+  font-size: 15px;
+  background: white;
+  cursor: pointer;
+  outline: none;
+}
+
+.btn-deposito {
+  flex: 1;
+  background: #1e8449;
+}
+.btn-deposito:hover:not(:disabled) { background: #166937; }
+
+.btn-retiro {
+  flex: 1;
+  background: #c0392b;
+}
+.btn-retiro:hover:not(:disabled) { background: #a02e22; }
+
+.exito {
+  color: #1e8449;
+  background: #e6f7ee;
+  padding: 10px 14px;
+  border-radius: 6px;
+  margin-top: 12px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.badge-sucursal {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  background: #e8eefb;
+  color: #0a3d91;
+}
 
 /* ----- Pie ----- */
 .footer {
