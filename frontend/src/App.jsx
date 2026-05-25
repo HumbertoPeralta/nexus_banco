@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import ConsultaCuenta from './components/ConsultaCuenta.jsx';
 import Dashboard from './components/Dashboard.jsx';
+import EstadoReplica from './components/EstadoReplica.jsx';
 
 export default function App() {
   const [vista, setVista] = useState('consulta');
@@ -9,8 +10,10 @@ export default function App() {
     <div className="app">
       <header className="header">
         <h1>🏦 Banco Nexus</h1>
-        <p className="subtitle">Sistema de gestión distribuida — Etapa 2</p>
+        <p className="subtitle">Sistema de gestión distribuida — Etapa 3</p>
       </header>
+
+      <EstadoReplica />
 
       <nav className="tabs">
         <button

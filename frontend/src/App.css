@@ -1,6 +1,4 @@
-/* ============================================================
-   Banco Nexus - Estilos
-   ============================================================ */
+
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -211,6 +209,48 @@ hr {
 
 .positivo { color: #1e8449; font-weight: 600; }
 .negativo { color: #c0392b; font-weight: 600; }
+
+/* ----- Alertas de Replica Set (Etapa 3) ----- */
+.alerta {
+  padding: 10px 16px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  font-size: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.alerta-ok {
+  background: #e6f7ee;
+  color: #1e6e3a;
+  border-left: 4px solid #1e8449;
+}
+.alerta-warning {
+  background: #fff7e6;
+  color: #a05a00;
+  border-left: 4px solid #d68910;
+}
+.alerta-error {
+  background: #fdecea;
+  color: #a02e22;
+  border-left: 4px solid #c0392b;
+  font-weight: 500;
+}
+.alerta-info {
+  background: #e8eefb;
+  color: #0a3d91;
+  border-left: 4px solid #0a6cff;
+}
+.nodos { display: flex; gap: 6px; flex-wrap: wrap; margin-left: 8px; }
+.nodo {
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.nodo-ok { background: #d4edda; color: #155724; }
+.nodo-caido { background: #f8d7da; color: #721c24; }
 
 /* ----- Operaciones (Etapa 2) ----- */
 input[type="number"] {

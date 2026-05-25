@@ -9,7 +9,7 @@ export default function ConsultaCuenta() {
   // Estados para las operaciones (Etapa 2)
   const [monto, setMonto] = useState('');
   const [sucursal, setSucursal] = useState('CDMX');
-  const [mensaje, setMensaje] = useState(null); 
+  const [mensaje, setMensaje] = useState(null); // { tipo: 'exito'|'error', texto: '' }
 
   const SUCURSALES = ['CDMX', 'GDL', 'MTY', 'PUE', 'TIJ'];
 
@@ -18,7 +18,7 @@ export default function ConsultaCuenta() {
 
   const formatoFecha = (f) => new Date(f).toLocaleDateString('es-MX');
 
-  // Consultar cuenta 
+  // --- Consultar cuenta ---
   const consultar = async () => {
     if (!cuenta.trim()) {
       setError('Ingresa un número de cuenta');
@@ -43,7 +43,7 @@ export default function ConsultaCuenta() {
     }
   };
 
-  //Realizar operación (depósito o retiro) 
+  // --- Realizar operación (depósito o retiro) ---
   const operar = async (tipo) => {
     setMensaje(null);
 
@@ -72,13 +72,13 @@ export default function ConsultaCuenta() {
 
       setMensaje({
         tipo: 'exito',
-        texto: ` ${data.mensaje}. Nuevo saldo: ${formatoMoneda(data.saldoNuevo)}`
+        texto: `✅ ${data.mensaje}. Nuevo saldo: ${formatoMoneda(data.saldoNuevo)}`
       });
       setMonto('');
       // Refrescar los datos de la cuenta
       await consultar();
     } catch (err) {
-      setMensaje({ tipo: 'error', texto: ` ${err.message}` });
+      setMensaje({ tipo: 'error', texto: `❌ ${err.message}` });
     }
   };
 
